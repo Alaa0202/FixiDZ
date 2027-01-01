@@ -1,0 +1,104 @@
+/* index.css: loads Tailwind and sets the page defaults (font, background, text colour). */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-page font-sans text-sm text-ink antialiased;
+}
+
+/* Column titles start on the same side as the text under them, like the design
+   (browsers centre <th> by default). In the base layer, so "text-end" still works on a column. */
+@layer base {
+  th {
+    text-align: start;
+  }
+}
+
+/* Blue focus ring on every field, like the design */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+/* Phones: fields use 16px text, otherwise iPhones zoom in when a field is touched */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Small text links: a taller touch area (44px) without moving the text around them */
+  .tap-area {
+    display: inline-block;
+    margin-block: -15px;
+    padding-block: 15px;
+  }
+}
+
+/* Tables with the class "table-cards": under 1024px each row becomes a card.
+   The first cell is the title of the card; the other cells show their column name (data-label) above the value. */
+@media (max-width: 1023px) {
+  .table-cards,
+  .table-cards tbody {
+    display: block;
+  }
+  .table-cards thead {
+    display: none;
+  }
+  .table-cards tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+    padding: 16px;
+  }
+  .table-cards td {
+    display: block;
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+  .table-cards td:first-child {
+    grid-column: 1 / -1;
+  }
+  .table-cards td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+  }
+  /* The ☰ button goes to the top corner of the card, next to the title */
+  .table-cards .card-actions {
+    position: absolute;
+    top: 12px;
+    inset-inline-end: 16px;
+  }
+  .table-cards .card-title {
+    padding-inline-end: 56px;
+  }
+}
+
+/* Tablets: the same 24px side padding as the title of the card */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .table-cards tr {
+    padding-inline: 24px;
+  }
+  .table-cards .card-actions {
+    inset-inline-end: 24px;
+  }
+}
+
+/* Arabic letters are joined together: letter spacing (tracking-*) breaks them,
+   so it is turned off on right-to-left pages */
+[dir='rtl'] .tracking-tight,
+[dir='rtl'] .tracking-wide,
+[dir='rtl'] .tracking-wider,
+[dir='rtl'] .tracking-widest {
+  letter-spacing: 0;
+}
